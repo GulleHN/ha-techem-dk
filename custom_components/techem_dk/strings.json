@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Techem Danmark",
+        "description": "Enter your Techem account credentials. A tenancy ID can be supplied if it cannot be discovered automatically.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "tenancy_id": "Tenancy ID (optional)"
+        },
+        "data_description": {
+          "tenancy_id": "Leave blank to try automatic tenancy discovery."
+        }
+      },
+      "select_tenancy": {
+        "title": "Choose a tenancy",
+        "description": "More than one tenancy was found for this account.",
+        "data": {
+          "tenancy_id": "Tenancy"
+        }
+      },
+      "manual_tenancy": {
+        "title": "Enter tenancy ID",
+        "description": "Automatic tenancy lookup was unavailable or returned no tenancies. Enter the tenancy ID from your Techem account.",
+        "data": {
+          "tenancy_id": "Tenancy ID"
+        }
+      },
+      "periods": {
+        "title": "Configure reporting periods",
+        "description": "Choose the start of your heating billing year and the first date to include in long-term statistics.",
+        "data": {
+          "billing_start": "Heating billing-year start date",
+          "statistics_start": "Long-term statistics start date"
+        },
+        "data_description": {
+          "billing_start": "The month and day recur each year.",
+          "statistics_start": "Statistics are rebuilt from this date when Techem reports daily values."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate with Techem",
+        "description": "The password for {email} is no longer accepted. Enter the current password.",
+        "data": {
+          "password": "New password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The email or password was rejected by Techem.",
+      "cannot_connect": "Could not connect to Techem or the response was invalid.",
+      "invalid_date": "Enter valid dates."
+    },
+    "abort": {
+      "already_configured": "This tenancy is already configured.",
+      "reauth_successful": "Techem credentials updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Heating price estimates",
+        "description": "Enable optional estimates and enter your tariff values. Estimates are informational only.",
+        "data": {
+          "pricing_enabled": "Enable price sensors",
+          "price_per_unit": "Variable price (DKK per unit)",
+          "fixed_daily_cost": "Fixed heating cost (DKK per day)",
+          "aconto_monthly": "Monthly aconto payment (DKK)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_month": {
+        "name": "Total this month"
+      },
+      "forecast_month": {
+        "name": "Projected month"
+      },
+      "billing_year": {
+        "name": "Heating billing year"
+      },
+      "room_month": {
+        "name": "{room_name} this month"
+      },
+      "monthly_price": {
+        "name": "Estimated monthly heating cost"
+      },
+      "variable_price": {
+        "name": "Variable heating cost this month"
+      },
+      "aconto_balance": {
+        "name": "Heating aconto balance"
+      },
+      "room_variable_price": {
+        "name": "{room_name} variable heating cost"
+      }
+    }
+  }
+}

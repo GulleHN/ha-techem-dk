@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forbind til Techem Danmark",
+        "description": "Indtast dine Techem-loginoplysninger. Du kan angive et lejemåls-ID, hvis det ikke kan findes automatisk.",
+        "data": {
+          "email": "E-mail",
+          "password": "Adgangskode",
+          "tenancy_id": "Lejemåls-ID (valgfrit)"
+        },
+        "data_description": {
+          "tenancy_id": "Lad feltet stå tomt for at forsøge automatisk opslag af lejemål."
+        }
+      },
+      "select_tenancy": {
+        "title": "Vælg et lejemål",
+        "description": "Der blev fundet flere lejemål på kontoen.",
+        "data": {
+          "tenancy_id": "Lejemål"
+        }
+      },
+      "manual_tenancy": {
+        "title": "Indtast lejemåls-ID",
+        "description": "Automatisk opslag var utilgængeligt eller fandt ingen lejemål. Indtast lejemåls-ID'et fra din Techem-konto.",
+        "data": {
+          "tenancy_id": "Lejemåls-ID"
+        }
+      },
+      "periods": {
+        "title": "Indstil måleperioder",
+        "description": "Vælg startdato for varmeåret og første dato, der skal med i langtidsstatistikken.",
+        "data": {
+          "billing_start": "Startdato for varmeår",
+          "statistics_start": "Startdato for langtidsstatistik"
+        },
+        "data_description": {
+          "billing_start": "Måned og dag gentages hvert år.",
+          "statistics_start": "Statistik genopbygges fra denne dato, når Techem rapporterer dagsværdier."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log ind igen hos Techem",
+        "description": "Adgangskoden for {email} accepteres ikke længere. Indtast den aktuelle adgangskode.",
+        "data": {
+          "password": "Ny adgangskode"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Techem afviste e-mailadressen eller adgangskoden.",
+      "cannot_connect": "Kunne ikke oprette forbindelse til Techem, eller svaret var ugyldigt.",
+      "invalid_date": "Indtast gyldige datoer."
+    },
+    "abort": {
+      "already_configured": "Dette lejemål er allerede konfigureret.",
+      "reauth_successful": "Techem-loginoplysningerne er opdateret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Prisoverslag for varme",
+        "description": "Aktivér valgfrie prisoverslag, og indtast dine takster. Overslagene er vejledende.",
+        "data": {
+          "pricing_enabled": "Aktivér prissensorer",
+          "price_per_unit": "Variabel pris (kr. pr. enhed)",
+          "fixed_daily_cost": "Fast varmeudgift (kr. pr. dag)",
+          "aconto_monthly": "Månedlig aconto-indbetaling (kr.)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_month": {
+        "name": "Samlet denne måned"
+      },
+      "forecast_month": {
+        "name": "Fremskrevet måned"
+      },
+      "billing_year": {
+        "name": "Samlet varmeår"
+      },
+      "room_month": {
+        "name": "{room_name} denne måned"
+      },
+      "monthly_price": {
+        "name": "Estimeret samlet månedspris"
+      },
+      "variable_price": {
+        "name": "Variabel varmepris denne måned"
+      },
+      "aconto_balance": {
+        "name": "Løbende aconto-balance for varmeåret"
+      },
+      "room_variable_price": {
+        "name": "Variabel varmepris for {room_name}"
+      }
+    }
+  }
+}

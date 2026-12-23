@@ -1,0 +1,12 @@
+{
+  "domain": "techem_dk",
+  "name": "Techem Danmark",
+  "codeowners": ["@GulleHN"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/GulleHN/ha-techem-dk",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/GulleHN/ha-techem-dk/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
