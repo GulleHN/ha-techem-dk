@@ -61,14 +61,21 @@
     "step": {
       "init": {
         "title": "Heating price estimates",
-        "description": "Enable optional estimates and enter your tariff values. Estimates are informational only.",
+        "description": "Set the statistics start date, and optionally enable price estimates and enter your tariff values.",
         "data": {
+          "statistics_start": "Long-term statistics start date",
           "pricing_enabled": "Enable price sensors",
           "price_per_unit": "Variable price (DKK per unit)",
           "fixed_daily_cost": "Fixed heating cost (DKK per day)",
           "aconto_monthly": "Monthly aconto payment (DKK)"
+        },
+        "data_description": {
+          "statistics_start": "Statistics are rebuilt from this date when Techem reports daily values."
         }
       }
+    },
+    "error": {
+      "invalid_date": "Enter a valid statistics start date that is not in the future."
     }
   },
   "entity": {

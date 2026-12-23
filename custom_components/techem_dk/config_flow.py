@@ -43,6 +43,14 @@ def _as_date(value: Any) -> date:
     return date.fromisoformat(str(value))
 
 
+def _default_statistics_start(today: date) -> date:
+    """Return the most recent 1 April that is not in the future."""
+    start = date(today.year, 4, 1)
+    if start > today:
+        return date(today.year - 1, 4, 1)
+    return start
+
+
 class TechemConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Set up a Techem account and tenancy."""
 
@@ -171,10 +179,7 @@ class TechemConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     options=options,
                 )
 
-        today = dt_util.now().date()
-        default_start = date(today.year, 4, 1)
-        if default_start > today:
-            default_start = date(today.year - 1, 4, 1)
+        default_start = _default_statistics_start(dt_util.now().date())
         schema = vol.Schema(
             {
                 vol.Required(
@@ -243,12 +248,34 @@ class TechemOptionsFlow(OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Configure optional price rates."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            try:
+                statistics_start = _as_date(user_input[CONF_STATISTICS_START])
+                if statistics_start > dt_util.now().date():
+                    raise ValueError("Statistics start date cannot be in the future")
+            except (KeyError, TypeError, ValueError):
+                errors["base"] = "invalid_date"
+            else:
+                return self.async_create_entry(
+                    title="",
+                    data={
+                        **self.config_entry.options,
+                        **user_input,
+                        CONF_STATISTICS_START: statistics_start.isoformat(),
+                    },
+                )
 
         current = self.config_entry.options
         schema = vol.Schema(
             {
+                vol.Required(
+                    CONF_STATISTICS_START,
+                    default=current.get(
+                        CONF_STATISTICS_START,
+                        _default_statistics_start(dt_util.now().date()).isoformat(),
+                    ),
+                ): DateSelector(DateSelectorConfig()),
                 vol.Required(
                     CONF_PRICING_ENABLED,
                     default=current.get(CONF_PRICING_ENABLED, False),
@@ -279,4 +306,6 @@ class TechemOptionsFlow(OptionsFlowWithReload):
                 ),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(
+            step_id="init", data_schema=schema, errors=errors
+        )

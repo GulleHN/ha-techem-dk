@@ -61,14 +61,21 @@
     "step": {
       "init": {
         "title": "Prisoverslag for varme",
-        "description": "Aktivér valgfrie prisoverslag, og indtast dine takster. Overslagene er vejledende.",
+        "description": "Indstil startdatoen for langtidsstatistik, og aktivér eventuelt prisoverslag og indtast takster.",
         "data": {
+          "statistics_start": "Startdato for langtidsstatistik",
           "pricing_enabled": "Aktivér prissensorer",
           "price_per_unit": "Variabel pris (kr. pr. enhed)",
           "fixed_daily_cost": "Fast varmeudgift (kr. pr. dag)",
           "aconto_monthly": "Månedlig aconto-indbetaling (kr.)"
+        },
+        "data_description": {
+          "statistics_start": "Statistik genopbygges fra denne dato, når Techem rapporterer dagsværdier."
         }
       }
+    },
+    "error": {
+      "invalid_date": "Indtast en gyldig startdato for statistik, som ikke ligger i fremtiden."
     }
   },
   "entity": {

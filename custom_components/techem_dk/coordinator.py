@@ -112,8 +112,13 @@ class TechemCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             tenancy_id = str(self.entry.data[CONF_TENANCY_ID])
             today = dt_util.now().date()
+            default_stats_start = date(today.year, 4, 1)
+            if default_stats_start > today:
+                default_stats_start = date(today.year - 1, 4, 1)
             stats_start = date.fromisoformat(
-                self.entry.options.get(CONF_STATISTICS_START, today.isoformat())
+                self.entry.options.get(
+                    CONF_STATISTICS_START, default_stats_start.isoformat()
+                )
             )
             meters = await self.client.async_get_meters(tenancy_id)
             consumption = await self.client.async_get_consumption(
