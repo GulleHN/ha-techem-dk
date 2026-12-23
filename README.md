@@ -25,7 +25,7 @@ Copy `custom_components/techem_dk` into the `custom_components` directory of you
 1. Enter your Techem email and password. Credentials are stored in the Home Assistant config entry and are only sent to Techem's API.
 2. The integration attempts to discover your tenancy. If the endpoint is unavailable, enter the tenancy ID manually; if multiple tenancies are found, select one.
 3. Choose the recurring start date of your heating billing year (defaults to 1 April) and the date from which long-term statistics should be collected.
-4. Optionally open the integration's **Configure** screen to enable price sensors and enter the variable price per unit, fixed daily cost, and monthly aconto payment.
+4. Open the integration's **Configure** screen to change the statistics start date. You can also enable price sensors and enter the variable price per unit, fixed daily cost, and monthly aconto payment.
 
 Price sensors are estimates based on the entered tariff values. They are not invoices and may differ from the final statement.
 
