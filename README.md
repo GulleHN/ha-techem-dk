@@ -33,6 +33,8 @@ Price sensors are estimates based on the entered tariff values. They are not inv
 
 The integration creates monthly total and forecast sensors, a billing-year total, and one monthly sensor per room. When pricing is enabled, it also creates total and room-level variable-price sensors, a forecast monthly price including fixed daily costs, and an aconto balance for the billing year.
 
+The **Estimated monthly heating cost** sensor exposes the currently configured `price_per_unit` and `fixed_daily_cost` as attributes, including when its value is unknown because there are no current-month readings. These attributes reflect the current tariff settings, not tariff history; if rates change, they cannot recalculate historical daily costs at the rates that applied then.
+
 Long-term statistics use IDs `techem_dk:total` and `techem_dk:<room_slug>`. Danish characters are transliterated in room slugs (`æ` → `ae`, `ø` → `oe`, `å` → `aa`). The total statistic includes a date only when every known HCA room has a valid value for that date.
 
 ## Dashboard examples

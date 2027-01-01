@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from calendar import monthrange
+from collections.abc import Mapping
 from datetime import date
 from typing import Any
 
@@ -134,6 +135,14 @@ def _forecast_month_units(
 def _money(value: float) -> float:
     """Round currency values to cents."""
     return round(value + 1e-10, 2)
+
+
+def _configured_tariffs(options: Mapping[str, Any]) -> tuple[float, float]:
+    """Return configured variable and fixed daily prices."""
+    return (
+        float(options.get(CONF_PRICE_PER_UNIT, 0)),
+        float(options.get(CONF_FIXED_DAILY_COST, 0)),
+    )
 
 
 class TechemSensor(CoordinatorEntity[TechemCoordinator], SensorEntity):
@@ -318,9 +327,16 @@ class TechemMonthlyPriceSensor(TechemSensor):
             return None
         today = _today()
         days = monthrange(today.year, today.month)[1]
-        variable = float(self.coordinator.entry.options.get(CONF_PRICE_PER_UNIT, 0))
-        fixed = float(self.coordinator.entry.options.get(CONF_FIXED_DAILY_COST, 0))
+        variable, fixed = _configured_tariffs(self.coordinator.entry.options)
         return _money(forecast * variable + fixed * days)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        variable, fixed = _configured_tariffs(self.coordinator.entry.options)
+        return {
+            CONF_PRICE_PER_UNIT: variable,
+            CONF_FIXED_DAILY_COST: fixed,
+        }
 
 
 class TechemVariablePriceSensor(TechemSensor):
